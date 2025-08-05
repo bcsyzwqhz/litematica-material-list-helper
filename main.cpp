@@ -2,6 +2,17 @@
 #define endl '\n'
 using namespace std;
 vector<string>dat;
+int toInt(string s)
+{
+	int n=0;
+	while(!s.empty())
+	{
+		n*=10;
+		n+=s[0]-'0';
+		s.erase(s.begin());
+	}
+	return n;
+}
 int main()
 {
 	string path,ttl,t,itn;
@@ -25,19 +36,22 @@ int main()
 			for(auto c:dat[i])
 			{
 				if(c==',')
-					name[++cnt]=buf,buf="";
+					name[cnt++]=buf,buf="";
 				else
 					buf+=c;
 			}
-			for(int i=0;i<4;i++)
-				cout<<name[i]<<endl;
 			cout<<endl;
+			int mis=toInt(name[1]);
+			int box=mis/1728;mis%=1728;
+			int x64=mis/63;mis%=64;
+			dat[i]+=format(",{0},{1},{2}",box,x64,mis);
 		}
-//		fout.open(path);
-//		fout<<ttl<<endl;
-//		for(auto it:dat)
-//			fout<<it<<endl;
-//		fout.close();	
+		ttl+=format(",\"Shulker Box\",\"x64\",\"Single\"");
+		fout.open(path);
+		fout<<ttl<<endl;
+		for(auto it:dat)
+			fout<<it<<endl;
+		fout.close();	
 	}
 	catch(const exception& e)
 	{
