@@ -28,9 +28,9 @@ int main()
 		while(fin>>t)
 			dat.push_back(t);
 		fin.close();
+		cout<<"Total:"<<dat.size()<<" item(s)."<<endl;
 		for(int i=0;i<dat.size();i++)
 		{
-			cout<<dat[i]<<endl;
 			string name[4],buf="";
 			int cnt=0;
 			for(auto c:dat[i])
@@ -45,7 +45,7 @@ int main()
 			int x64=mis/63;mis%=64;
 			dat[i]+=format(",{0},{1},{2}",box,x64,mis);
 		}
-		ttl+=format(",\"Shulker Box\",\"x64\",\"Single\"");
+		ttl+=format(",\"Shulker Box(es)\",\"x64\",\"Single\"");
 		fout.open(path);
 		fout<<ttl<<endl;
 		for(auto it:dat)
