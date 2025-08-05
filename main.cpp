@@ -25,22 +25,19 @@ int main()
 			for(auto c:dat[i])
 			{
 				if(c==',')
-				{
-					name[++cnt]=buf;
-					buf="";
-				}
+					name[++cnt]=buf,buf="";
 				else
-				{
-					
-
-				}
+					buf+=c;
 			}
+			for(int i=0;i<4;i++)
+				cout<<name[i]<<endl;
+			cout<<endl;
 		}
-		fout.open(path);
-		fout<<ttl<<endl;
-		for(auto it:dat)
-			fout<<it<<endl;
-		fout.close();	
+//		fout.open(path);
+//		fout<<ttl<<endl;
+//		for(auto it:dat)
+//			fout<<it<<endl;
+//		fout.close();	
 	}
 	catch(const exception& e)
 	{
