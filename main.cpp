@@ -19,7 +19,7 @@ int main()
 	ifstream fin;
 	ofstream fout;
 	int avl=0,mis=0,tot=0;
-	cout<<"csv file path:";
+	cout<<"Please paste the material list *.csv file here(with .csv suffix):";
 	getline(cin,path);
 	try
 	{
@@ -40,7 +40,6 @@ int main()
 				else
 					buf+=c;
 			}
-			cout<<endl;
 			int mis=toInt(name[1]);
 			int box=mis/1728;mis%=1728;
 			int x64=mis/63;mis%=64;
@@ -58,5 +57,6 @@ int main()
 		cerr << e.what() << '\n';
 	}
 	cout<<"Done!"<<endl;
+	system("pause");
 	return 0;
 }
