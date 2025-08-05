@@ -13,14 +13,15 @@ int main()
 	try
 	{
 		fin.open(path);
-		getline(fin,ttl);
-		while(getline(fin,t))
+		fin>>ttl;
+		while(fin>>t)
 			dat.push_back(t);
 		fin.close();
 		for(int i=0;i<dat.size();i++)
 		{
 			cout<<dat[i]<<endl;
 			sscanf(dat[i].c_str(),"%s,%d,%d,%d",itn.c_str(),&tot,&mis,&avl);
+			cout<<itn<<endl;
 			cout<<mis<<endl;
 			int box=mis/1728;mis%=1728;
 			int x64=mis/64;mis%=64;
@@ -31,7 +32,7 @@ int main()
 		fout<<ttl<<endl;
 		for(auto it:dat)
 			fout<<it<<endl;
-		fout.close();
+		fout.close();	
 	}
 	catch(const exception& e)
 	{
